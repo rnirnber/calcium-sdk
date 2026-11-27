@@ -36,6 +36,10 @@ namespace CalciumSDK.Text
                     mini_sb.Append("    ret := [");
 
                     var trimmed = this_scene.initial_dialog.Trim().Replace("\r", "");
+                    while(trimmed.IndexOf("\n\n") > -1)
+                    {
+                        trimmed = trimmed.Replace("\n\n", "\n");
+                    }
                     var lines = trimmed.Split("\n").ToList();
                     lines.ForEach((line) =>
                     {
@@ -75,6 +79,10 @@ namespace CalciumSDK.Text
                     conditions += "\n    ret := [";
 
                     var trimmed2 = this_scene.alternate_initial_dialog.Trim().Replace("\r", "");
+                    while(trimmed2.IndexOf("\n\n") > -1)
+                    {
+                        trimmed2 = trimmed2.Replace("\n\n", "\n");
+                    }
                     var lines2 = trimmed2.Split("\n").ToList();
 
                     lines2.ForEach((line) =>

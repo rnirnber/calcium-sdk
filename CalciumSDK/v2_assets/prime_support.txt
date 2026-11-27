@@ -506,4 +506,11 @@ BEGIN
 	END;
 END;
 
-
+EXPORT FOO()
+BEGIN
+  LOCAL x := GetInitialDialogs(1);
+  LOCAL y := ZZZ_GET_TEXT_PAGE(x, 1);
+  ZZZ_RENDER_TEXT_PAGE(y);
+  FREEZE();
+  WAIT(15);
+END;
