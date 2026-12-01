@@ -1,22 +1,48 @@
 EXPORT ZZZ_CURRENT_PLAYER_X := 17;
-EXPORT ZZZ_CURRENT_PLAYER_Y := 6;
-EXPORT ZZZ_CURRENT_SCREEN_X := 1;
-EXPORT ZZZ_CURRENT_SCREEN_Y := 1;
-EXPORT ZZZ_CURRENT_PLAYER_DIR := 1;
+     EXPORT ZZZ_CURRENT_PLAYER_Y := 6;
+     EXPORT ZZZ_CURRENT_SCREEN_X := 1;
+     EXPORT ZZZ_CURRENT_SCREEN_Y := 1;
+     EXPORT ZZZ_CURRENT_PLAYER_DIR := 1;
 
-EXPORT ZZZ_CURRENT_SCENE_TILES := [-1];
-EXPORT ZZZ_CURRENT_SCENE_DEFAULT_TILE := -1;
-EXPORT ZZZ_CURRENT_FBID_ALLOWED := [-1];
-EXPORT ZZZ_CURRENT_SCENE_NUM := -1;
+     EXPORT ZZZ_CURRENT_SCENE_TILES := [-1];
+     EXPORT ZZZ_CURRENT_SCENE_DEFAULT_TILE := -1;
+     EXPORT ZZZ_CURRENT_FBID_ALLOWED := [-1];
+     EXPORT ZZZ_CURRENT_SCENE_NUM := -1;
 
-EXPORT ZZZ_CURRENT_DIALOG_ARR := {};
-EXPORT ZZZ_CURRENT_DIALOG_IDX := 1;
+     EXPORT ZZZ_CURRENT_DIALOG_ARR := {};
+     EXPORT ZZZ_CURRENT_DIALOG_IDX := 1;
 
-//* App Modes
-     //* 1) Main Menu
-     //* 2) Create initial Initial Dialog
-     //* 3) Showing Initial Dialog
-     //* 4) Render Main Scene
-     //*/
-EXPORT ZZZ_CURRENT_MODE := 1;
-EXPORT ZZZ_RENDER_MAIN_MENU_REQUIRED := true;
+     //* App Modes
+          //* 1) Main Menu
+          //* 2) Create initial Initial Dialog
+          //* 3) Showing Initial Dialog
+          //* 4) Render Main Scene
+          //*/
+     EXPORT ZZZ_CURRENT_MODE := 1;
+     EXPORT ZZZ_RENDER_MAIN_MENU_REQUIRED := true;
+
+EXPORT ZZZ_INIT_VARS()
+BEGIN
+     ZZZ_CURRENT_PLAYER_X := 17;
+     ZZZ_CURRENT_PLAYER_Y := 6;
+     ZZZ_CURRENT_SCREEN_X := 1;
+     ZZZ_CURRENT_SCREEN_Y := 1;
+     ZZZ_CURRENT_PLAYER_DIR := 1;
+
+     ZZZ_CURRENT_SCENE_TILES := [-1];
+     ZZZ_CURRENT_SCENE_DEFAULT_TILE := -1;
+     ZZZ_CURRENT_FBID_ALLOWED := [-1];
+     ZZZ_CURRENT_SCENE_NUM := -1;
+
+     ZZZ_CURRENT_DIALOG_ARR := {};
+     ZZZ_CURRENT_DIALOG_IDX := 1;
+
+     //* App Modes
+          //* 1) Main Menu
+          //* 2) Create initial Initial Dialog
+          //* 3) Showing Initial Dialog
+          //* 4) Render Main Scene
+          //*/
+     ZZZ_CURRENT_MODE := 1;
+     ZZZ_RENDER_MAIN_MENU_REQUIRED := true;
+END;
