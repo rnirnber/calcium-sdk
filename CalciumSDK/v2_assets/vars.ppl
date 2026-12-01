@@ -12,4 +12,11 @@ EXPORT ZZZ_CURRENT_SCENE_NUM := -1;
 EXPORT ZZZ_CURRENT_DIALOG_ARR := {};
 EXPORT ZZZ_CURRENT_DIALOG_IDX := 1;
 
+//* App Modes
+     //* 1) Main Menu
+     //* 2) Create initial Initial Dialog
+     //* 3) Showing Initial Dialog
+     //* 4) Render Main Scene
+     //*/
 EXPORT ZZZ_CURRENT_MODE := 1;
+EXPORT ZZZ_RENDER_MAIN_MENU_REQUIRED := true;

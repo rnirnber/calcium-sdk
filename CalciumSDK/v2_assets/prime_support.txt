@@ -364,9 +364,12 @@ END;
 
 EXPORT ZZZ_HANDLE_KEY(k)
 BEGIN
-  // 1 is walking in main world
-  IF ZZZ_CURRENT_MODE == 1 THEN
-    
+  // 1 is main menuu
+  IF ZZZ_CURRENT_MODE == 1  AND k == 28 THEN
+	MSGBOX("NEWGAME");	
+	RETURN;
+  END;
+  RETURN;    
     IF k == 2 THEN  
         LOCAL orig_player_dir := ZZZ_CURRENT_PLAYER_DIR;
         ZZZ_CURRENT_PLAYER_DIR := 1;
@@ -465,14 +468,18 @@ BEGIN
 
     ZZZ_RENDER_WORLD();
     ZZZ_RENDER_PLAYER();
-  END;
 END;
 
 EXPORT ZZZ_MAIN()
 BEGIN
-    ZZZ_ENTER_SCENE(1);
-    ZZZ_RENDER_WORLD();
-    ZZZ_RENDER_PLAYER();
+	IF ZZZ_CURRENT_MODE == 1 AND ZZZ_RENDER_MAIN_MENU_REQUIRED THEN
+		ZZZ_RENDER_MAIN_MENU_REQUIRED := FALSE;
+		ZZZ_render_main_menu();
+		FREEZE();
+	END;
+    //ZZZ_ENTER_SCENE(1);
+    //ZZZ_RENDER_WORLD();
+    //ZZZ_RENDER_PLAYER();
 
     LOCAL k := -1;
 
