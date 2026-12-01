@@ -14,10 +14,9 @@ EXPORT ZZZ_CURRENT_PLAYER_X := 17;
 
      //* App Modes
           //* 1) Main Menu
-          //* 2) Create initial Initial Dialog
-          //* 3) Showing Initial Dialog
-          //* 4) Render Main Scene
-          //*/
+          //* 2) BEGIN ENTER/UNPACK SCENE          
+          //* 3) Check for initial dialog
+          //* 4) Rendering initial dialog
      EXPORT ZZZ_CURRENT_MODE := 1;
      EXPORT ZZZ_RENDER_MAIN_MENU_REQUIRED := true;
 
@@ -37,12 +36,7 @@ BEGIN
      ZZZ_CURRENT_DIALOG_ARR := {};
      ZZZ_CURRENT_DIALOG_IDX := 1;
 
-     //* App Modes
-          //* 1) Main Menu
-          //* 2) Create initial Initial Dialog
-          //* 3) Showing Initial Dialog
-          //* 4) Render Main Scene
-          //*/
+     
      ZZZ_CURRENT_MODE := 1;
      ZZZ_RENDER_MAIN_MENU_REQUIRED := true;
 END;
