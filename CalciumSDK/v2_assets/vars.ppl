@@ -17,6 +17,7 @@ EXPORT ZZZ_CURRENT_PLAYER_X := 17;
           //* 2) BEGIN ENTER/UNPACK SCENE          
           //* 3) Check for initial dialog
           //* 4) Rendering initial dialog
+          //* 5) Standard Walking
      EXPORT ZZZ_CURRENT_MODE := 1;
      EXPORT ZZZ_RENDER_MAIN_MENU_REQUIRED := true;
 
