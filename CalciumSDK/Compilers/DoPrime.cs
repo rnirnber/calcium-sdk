@@ -201,7 +201,7 @@ namespace CalciumSDK.Compilers
                     code = code.Replace("[__STOP_AT]", ((lines_to_use.Count - 2)).ToString());
                     code = code.Replace("[__INITIAL_DIALOGS_CODE]", initial_ds);
                     code = code.Replace("[__PLAYER_RENDERING_CODE]", GetPlayerAndFollowerCode());
-
+                    code = code.Replace("[__CODE_GOES_HERE_WARPS___]", Warps.BuildPrime.Build());
                     var ts2 = Scenes.ParseSceneDataPrime.GetTileData();
 
                     var publish_path = Helpers.GetDocsFolder() + Path.DirectorySeparatorChar + "CalciumProjects" + Path.DirectorySeparatorChar + projectName + Path.DirectorySeparatorChar + "dist" + Path.DirectorySeparatorChar + "prime" + Path.DirectorySeparatorChar + "support.ppl";                    
