@@ -51,6 +51,10 @@ namespace CalciumSDK.Warps
                         });
                         ret.AppendLine(" AND TRUE) THEN");
                     }
+                    ret.AppendLine("    ZZZ_CURRENT_PLAYER_X := " + warp.after_player_x.ToString() + ";");
+                    ret.AppendLine("    ZZZ_CURRENT_PLAYER_Y := " + warp.after_player_y.ToString() + ";");
+                    ret.AppendLine("    ZZZ_CURRENT_SCREEN_X := " + warp.after_screen_x.ToString() + ";");
+                    ret.AppendLine("    ZZZ_CURRENT_SCREEN_Y := " + warp.after_screen_y.ToString() + ";");
                     ret.AppendLine("    RETURN " + warp.scene_number + ";");
                     ret.AppendLine("  END;");
                     ret.AppendLine();
