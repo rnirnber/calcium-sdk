@@ -82,6 +82,8 @@ namespace CalciumSDK.Warps
                         });
                         ret.AppendLine(" AND TRUE) <> TRUE THEN");
                     }
+                    ret.AppendLine("    ZZZ_CURRENT_DIALOG_IDX := 0;");
+                    ret.AppendLine("    ZZZ_CURRENT_MODE := 6;");
                     ret.AppendLine("    LOCAL x := ZZZ_GET_WARP_FAILURE_DIALOG(ZZZ_CURRENT_PLAYER_X, ZZZ_CURRENT_PLAYER_Y, ZZZ_CURRENT_SCENE_NUM);");
                     ret.AppendLine("    LOCAL y := ZZZ_GET_TEXT_PAGE(x, 1);");
                     ret.AppendLine("    ZZZ_RENDER_TEXT_PAGE(y);");
