@@ -84,6 +84,7 @@ namespace CalciumSDK.Warps
                     }
                     ret.AppendLine("    ZZZ_CURRENT_DIALOG_IDX := 0;");
                     ret.AppendLine("    ZZZ_CURRENT_MODE := 6;");
+                    ret.AppendLine("    ZZZ_WARP_FAIL_CB(ZZZ_CURRENT_PLAYER_X, ZZZ_CURRENT_PLAYER_Y, ZZZ_CURRENT_SCENE_NUM);");
                     ret.AppendLine("    LOCAL x := ZZZ_GET_WARP_FAILURE_DIALOG(ZZZ_CURRENT_PLAYER_X, ZZZ_CURRENT_PLAYER_Y, ZZZ_CURRENT_SCENE_NUM);");
                     ret.AppendLine("    ZZZ_CURRENT_DIALOG_ARR := x;");
                     ret.AppendLine("    LOCAL y := ZZZ_GET_TEXT_PAGE(x, 1);");
@@ -172,6 +173,36 @@ namespace CalciumSDK.Warps
                     ret.AppendLine("  RETURN [-2];");
                     ret.AppendLine();
                     ret.AppendLine("");
+                });
+            });
+            return ret.ToString();
+        }
+        public static string GetWarpFailureCallbackCode()
+        {
+            var ret = new StringBuilder();
+
+            string scenesPath = Helpers.GET_ROOT_SDK_PATH() + Path.DirectorySeparatorChar + Program.SELECTED_PROJECT +
+                            Path.DirectorySeparatorChar + "scenes";
+
+            var files = Directory.GetFiles(scenesPath).ToList().Where((s) => s.EndsWith(".json")).ToList();
+            files.ForEach((f) =>
+            {
+                var this_scene_num = f.Split(Path.DirectorySeparatorChar).ToList().Last().Replace("scene_", "").Replace(".bmp", "");
+                while (this_scene_num[0] == '0')
+                {
+                    this_scene_num = this_scene_num.Substring(1);
+                }
+                var deserialized = JsonSerializer.Deserialize<SceneBlueprint>(
+                            MagicFileEncoding.FileEncoding.ReadAllText(f), AppJsonContext.Default.SceneBlueprint);
+
+                deserialized.warps.ForEach((warp) =>
+                {
+                    ret.AppendLine("  IF s == " + this_scene_num.Replace(".json", "").Replace(".bmp", "") + " AND x == " + warp.x.ToString() + " AND y == " + warp.y.ToString() + " THEN");
+                    warp.on_failed_statements["prime"].ForEach((statement) =>
+                    {
+                        ret.AppendLine("    " + statement + ";");
+                    });
+                    ret.AppendLine("  END;");
                 });
             });
             return ret.ToString();
