@@ -88,6 +88,7 @@ namespace CalciumSDK.Warps
                     ret.AppendLine("    ZZZ_CURRENT_DIALOG_ARR := x;");
                     ret.AppendLine("    LOCAL y := ZZZ_GET_TEXT_PAGE(x, 1);");
                     ret.AppendLine("    ZZZ_RENDER_TEXT_PAGE(y);");
+                    ret.AppendLine("    ZZZ_ADJUST__AFTER_WARP_FAIL();");
                     ret.AppendLine("    FREEZE();");
                     ret.AppendLine("  END;");
                 });
