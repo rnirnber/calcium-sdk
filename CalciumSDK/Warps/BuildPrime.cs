@@ -162,7 +162,7 @@ namespace CalciumSDK.Warps
                         });
                         if (line.GetHashCode() != lines2.Last().GetHashCode())
                         {
-                            ret.Append("-1,");
+                            ret.Append(",-1,");
                         }
                     });
                     ret.AppendLine("];");
