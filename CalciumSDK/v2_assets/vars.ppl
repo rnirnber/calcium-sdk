@@ -19,6 +19,8 @@ EXPORT ZZZ_CURRENT_PLAYER_X := 17;
           //* 4) Rendering initial dialog
           //* 5) Standard Walking
           //* 6) Show warp failure message
+          //* 7) showing scene dialog dialog
+          //* 8) showing scene failure dialog
      EXPORT ZZZ_CURRENT_MODE := 1;
      EXPORT ZZZ_RENDER_MAIN_MENU_REQUIRED := true;
 
