@@ -93,6 +93,7 @@
     <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.150.0" />
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="Other\" />
     <Folder Include="PlayerFNs\" />
   </ItemGroup>
 

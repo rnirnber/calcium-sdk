@@ -1,4 +1,5 @@
 ﻿using CalciumSDK.Models;
+using MagicFileEncoding;
 using SkiaSharp;
 using System;
 using System.Collections.Concurrent;
@@ -11,6 +12,40 @@ namespace CalciumSDK.Scenes
 {
     public static class ParseSceneDataPrime
     {
+        public static string GetFollowerEnabled()
+        {
+            var ret = new StringBuilder();
+
+            string scenesPath = Helpers.GET_ROOT_SDK_PATH() + Path.DirectorySeparatorChar + Program.SELECTED_PROJECT +
+                            Path.DirectorySeparatorChar + "scenes";
+
+            var files = Directory.GetFiles(scenesPath).ToList().Where((s) => s.EndsWith(".json")).ToList();
+
+            files.ForEach((f) =>
+            {
+                var this_scene = JsonSerializer.Deserialize<SceneBlueprint>(
+                    FileEncoding.ReadAllText(f), AppJsonContext.Default.SceneBlueprint);
+
+                var this_scene2 = f.Split(Path.DirectorySeparatorChar).ToList().Last().Replace("scene_", "").Replace(".json", "");
+                while (this_scene2[0] == '0')
+                {
+                    this_scene2 = this_scene2.Substring(1);
+                }
+
+                var conditions_str = "TRUE";
+                this_scene.follower_enabled_statements["prime"].ForEach((s) =>
+                {
+                    conditions_str += " AND ";
+                    conditions_str += s;
+                });
+
+                ret.AppendLine("  IF s == " + this_scene2 + " AND (" + conditions_str + ") THEN");
+                ret.AppendLine("    RETURN TRUE;");
+                ret.AppendLine("  END;");
+            });
+            ret.AppendLine("  RETURN FALSE;");
+            return ret.ToString();
+        }
         public static async Task<string> GetTileData()
         {
 
@@ -176,6 +211,7 @@ namespace CalciumSDK.Scenes
             {
                 ret.AppendLine(t.Result);
             });
+
             return ret.ToString();
         }
     }
