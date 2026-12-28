@@ -206,6 +206,7 @@ namespace CalciumSDK.Compilers
                     code = code.Replace("[__WARP_FAILURE_CODE___]", Warps.BuildPrime.GetWarpFailureCallbackCode());
                     code = code.Replace("[__SCENE_DIALOG_CODE___]", GetPrimeDialogs.Get());
                     code = code.Replace("[__SCENE_DIALOG_FAILURE_CODE___]", GetPrimeDialogs.GetAlt());
+                    code = code.Replace("[__WARP_FINISHED_CALLBACK_CODE]", GetPrimeDialogs.GetCallbacks());
                     var ts2 = Scenes.ParseSceneDataPrime.GetTileData();
 
                     var publish_path = Helpers.GetDocsFolder() + Path.DirectorySeparatorChar + "CalciumProjects" + Path.DirectorySeparatorChar + projectName + Path.DirectorySeparatorChar + "dist" + Path.DirectorySeparatorChar + "prime" + Path.DirectorySeparatorChar + "support.ppl";                    
