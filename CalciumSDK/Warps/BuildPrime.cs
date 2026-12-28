@@ -207,5 +207,35 @@ namespace CalciumSDK.Warps
             });
             return ret.ToString();
         }
+        public static string GetWarpFinishedCallbacks()
+        {
+            var ret = new StringBuilder();
+
+            string scenesPath = Helpers.GET_ROOT_SDK_PATH() + Path.DirectorySeparatorChar + Program.SELECTED_PROJECT +
+                            Path.DirectorySeparatorChar + "scenes";
+
+            var files = Directory.GetFiles(scenesPath).ToList().Where((s) => s.EndsWith(".json")).ToList();
+            files.ForEach((f) =>
+            {
+                var this_scene_num = f.Split(Path.DirectorySeparatorChar).ToList().Last().Replace("scene_", "").Replace(".bmp", "");
+                while (this_scene_num[0] == '0')
+                {
+                    this_scene_num = this_scene_num.Substring(1);
+                }
+                var deserialized = JsonSerializer.Deserialize<SceneBlueprint>(
+                            MagicFileEncoding.FileEncoding.ReadAllText(f), AppJsonContext.Default.SceneBlueprint);
+
+                deserialized.warps.ForEach((warp) =>
+                {
+                    ret.AppendLine("  IF s == " + this_scene_num.Replace(".json", "").Replace(".bmp", "") + " AND x == " + warp.x.ToString() + " AND y == " + warp.y.ToString() + " THEN");
+                    warp.on_finished_statements["prime"].ForEach((statement) =>
+                    {
+                        ret.AppendLine("    " + statement + ";");
+                    });
+                    ret.AppendLine("  END;");
+                });
+            });
+            return ret.ToString();
+        }
     }
 }
