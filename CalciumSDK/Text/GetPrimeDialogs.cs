@@ -208,6 +208,38 @@ namespace CalciumSDK.Text
             });
             return ret.ToString();
         }
+        public static string GetFailureCallbacks()
+        {
+            var ret = new StringBuilder();
+            string scenesPath = Helpers.GET_ROOT_SDK_PATH() + Path.DirectorySeparatorChar + Program.SELECTED_PROJECT +
+            Path.DirectorySeparatorChar + "scenes";
+
+            Directory.GetFiles(scenesPath).ToList().ForEach((f) =>
+            {
+                if (f.IndexOf(".json") > -1)
+                {
+
+                    var this_scene_num = f.Split(Path.DirectorySeparatorChar).ToList().Last().Replace("scene_", "").Replace(".json", "");
+                    while (this_scene_num[0] == '0')
+                    {
+                        this_scene_num = this_scene_num.Substring(1);
+                    }
+                    var this_scene = JsonSerializer.Deserialize<SceneBlueprint>(
+                    FileEncoding.ReadAllText(f), AppJsonContext.Default.SceneBlueprint);
+
+                    this_scene.dialogs.ForEach((d) =>
+                    {
+                        ret.AppendLine("  IF x == " + d.x.ToString() + " AND y == " + d.y.ToString() + " AND s == " + this_scene_num + " THEN ");
+                        d.on_eligibility_failed_statements["prime"].ForEach((ofs) =>
+                        {
+                            ret.AppendLine("    " + ofs + ";");
+                        });
+                        ret.AppendLine("  END;");
+                    });
+                }
+            });
+            return ret.ToString();
+        }
 
     }
 }
