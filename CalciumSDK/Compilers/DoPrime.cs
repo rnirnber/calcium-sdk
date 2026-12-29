@@ -15,7 +15,7 @@ namespace CalciumSDK.Compilers
         {
             var ret = new StringBuilder();
         
-            new List<string>(){"player", "follower"}.ForEach((dir_name) =>
+            new List<string>(){"player", "follower", "alt"}.ForEach((dir_name) =>
             { 
                 new List<string>(){"up", "down", "left", "right"}.ForEach((dir) =>
                 {
