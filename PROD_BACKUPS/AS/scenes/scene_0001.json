@@ -1,0 +1,225 @@
+{
+    "name": "Test",
+    "on_exit_statements":
+    {
+        "prime":
+        [
+
+        ],
+        "ubuntu":
+        [
+
+        ]
+    },
+    "inn_item_keys":
+    [
+
+    ],
+    "monster_numbers":
+    [
+        
+    ],
+    "monsters_exp_min":
+    [
+        
+    ],
+    "monsters_exp_max":
+    [
+        
+    ],
+    "monsters_gold_min":
+    [
+        
+    ],
+    "monsters_gold_max":
+    [
+        
+    ],
+    "monsters_defense_min":
+    [
+        
+    ],
+    "monsters_defense_max":
+    [
+        
+    ],
+    "monsters_attack_min":
+    [
+        
+    ],
+    "monsters_attack_max":
+    [
+        
+    ],
+    "monsters_hp_min":
+    [
+        
+    ],
+    "monsters_hp_max":
+    [
+        
+    ],
+    "monsters_appearance_frequency": 0,
+
+    "on_entrance_statements":
+    {
+        "prime":
+        [
+            
+        ],
+        "ubuntu":
+        [
+
+        ]
+    },
+    "initial_dialog": "A long time ago, Earth had four moons and people traveled freely between moons and Earth. \n \n \n The people exchanged in commerce and shared culture. Free trade between the terrestrial and lunar folk gave birth to a healthy economy, creating a golden age worthy of rememberance. All gilded ages eventually face danger, and now such a time was near. There was accentuated galactic shifting and spinning, orbits were unstable and instability threatened crops and even life itself. Seasons became too polarized as the moons drifted apart from each other. Rumor spoke of one who would one day restore balance when the time was needed. According to legend, there were four special gemstones, one for each of the moons. Each was hidden, and when combined, the power of balance could be restored by bringing them to a special place: The Volcano of Ignision. Many had traveled there to determine if there was indeed a special place for these elusive gemstones, but none had come back. There were few who still had faith, many thought it was simply myth, a rumour, or something to dismiss as a campfire story. Moon visitors hadn't been seen for centuries on Earth, but one day, a visitor fell from the sky...",
+	"alternate_initial_dialog": "Goodbye World - Done",
+	"alternate_initial_dialog_conditions":
+	{
+		"ubuntu": 
+		[
+			"true"
+		],
+		"prime":
+		[
+			"(FALSE AND 5 == 5)",
+			"6 == 6"
+		]		
+	},
+    
+    "alternative_player_activation_points":
+    [
+           {
+                "x": 17,
+                "y": 8
+           }
+    ],
+    "alternative_player_deactivation_points":
+    [
+           {
+                "x": 19,
+                "y": 8
+           }    
+    ],
+    "follower_enabled_statements":
+    {
+        "prime":
+        [
+            "TRUE",
+            "5 == 5"
+        ],
+        "ubuntu":
+        [
+
+        ]
+    },
+    "assets_used":
+    [
+        1,
+		2,
+		3,
+		4,
+		5
+    ],
+    "forbidden_assets":
+    [
+		1,
+		2
+    ],
+    "dialogs":
+    [
+        {
+            "x": 17,
+            "y": 8,
+            "required_dir": "up",
+            "txt": "A long time ago, Earth had four moons and people traveled freely between moons and Earth. \n \n \n The people exchanged in commerce and shared culture. Free trade between the terrestrial and lunar folk gave birth to a healthy economy, creating a golden age worthy of rememberance. All gilded ages eventually face danger, and now such a time was near. There was accentuated galactic shifting and spinning, orbits were unstable and instability threatened crops and even life itself. Seasons became too polarized as the moons drifted apart from each other. Rumor spoke of one who would one day restore balance when the time was needed. According to legend, there were four special gemstones, one for each of the moons. Each was hidden, and when combined, the power of balance could be restored by bringing them to a special place: The Volcano of Ignision. Many had traveled there to determine if there was indeed a special place for these elusive gemstones, but none had come back. There were few who still had faith, many thought it was simply myth, a rumour, or something to dismiss as a campfire story. Moon visitors hadn't been seen for centuries on Earth, but one day, a visitor fell from the sky...",
+            "on_finished_callback_statements":
+            {
+                "prime":
+                [
+                    "MSGBOX(\"good1\")",
+                    "MSGBOX(\"good2\")"
+                ],
+                "ubuntu":
+                [
+
+                ]
+            },
+            "eligibility_failure_msg": "No dice. No dice. No dice. No dice. No dice. No dice. No dice. No dice. No dice. No dice. No dice. No dice. No dice. No dice. No dice. No dice. No dice. No dice. No dice. No dice. No dice. No dice. No dice. No dice.last",
+            "eligibility_statements":
+            {
+                "prime":
+                [
+                    "TRUE",
+                    "5 == 6"
+                ],
+                "ubuntu":
+                [
+
+                ]
+            },
+            "on_eligibility_failed_statements":
+            {
+                "prime":
+                [
+                    "MSGBOX(\"failure\")",
+                    "MSGBOX(\"failure2\")"
+                ],
+                "ubuntu":
+                [
+
+                ]
+            }
+        }
+    ],
+    "warps":
+    [
+        {
+            "scene_number": 2,
+            "x": 22,
+            "y": 9,
+            "after_player_x": 23,
+            "after_player_y": 7,
+            "after_screen_x": 1,
+            "after_screen_y": 1,
+            "after_player_dir": "up",
+            "allowed_conditions":
+            {
+                "prime":
+                [
+                    "TRUE"
+                ],
+                "ubuntu":
+                [
+
+                ]
+            },
+            "on_condition_failed_msg": "One \n Two \n Three \n Four \n Five \n Six \n Seven \n Eight \n Nine \n ten \n eleven \n Twelve \n Thirteen \n Fourteen \n Fifteen \n Sixteen \n Seventeen",
+            "on_finished_statements":
+            {
+                "prime":
+                [
+                    "MSGBOX(\"warp's good 1\")",
+                    "MSGBOX(\"warp is good two\")"  
+                ],
+                "ubuntu":
+                [
+
+                ]             
+            },
+            "on_failed_statements":
+            {
+                "prime":
+                [
+                    "MSGBOX(\"hi\")",
+                    "IF 5 == 5 THEN\n\tMSGBOX(\"hi2\");\nEND"   
+                ],
+                "ubuntu":
+                [
+                    
+                ]
+            }
+        }
+    ],
+    "dark_mode": false
+}   

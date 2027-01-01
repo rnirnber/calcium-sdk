@@ -1,0 +1,201 @@
+{
+    "name": "Home Room",
+    "on_exit_statements":
+    {
+        "prime":
+        [
+
+        ],
+        "ubuntu":
+        [
+
+        ]
+    },
+    "inn_item_keys":
+    [
+
+    ],
+    "monster_numbers":
+    [
+        
+    ],
+    "monsters_exp_min":
+    [
+        
+    ],
+    "monsters_exp_max":
+    [
+        
+    ],
+    "monsters_gold_min":
+    [
+        
+    ],
+    "monsters_gold_max":
+    [
+        
+    ],
+    "monsters_defense_min":
+    [
+        
+    ],
+    "monsters_defense_max":
+    [
+        
+    ],
+    "monsters_attack_min":
+    [
+        
+    ],
+    "monsters_attack_max":
+    [
+        
+    ],
+    "monsters_hp_min":
+    [
+        
+    ],
+    "monsters_hp_max":
+    [
+        
+    ],
+    "monsters_appearance_frequency": 0,
+
+    "on_entrance_statements":
+    {
+        "prime":
+        [
+            
+        ],
+        "ubuntu":
+        [
+
+        ]
+    },
+    "initial_dialog": "A long time ago, Earth had four moons and people traveled freely between moons and Earth. \n \n \n The people exchanged in commerce and shared culture. Free trade between the terrestrial and lunar folk gave birth to a healthy economy, creating a golden age worthy of rememberance. All gilded ages eventually face danger, and now such a time was near. There was accentuated galactic shifting and spinning, orbits were unstable and instability threatened crops and even life itself. Seasons became too polarized as the moons drifted apart from each other. Rumor spoke of one who would one day restore balance when the time was needed. According to legend, there were four special gemstones, one for each of the moons. Each was hidden, and when combined, the power of balance could be restored by bringing them to a special place: The Volcano of Ignision. Many had traveled there to determine if there was indeed a special place for these elusive gemstones, but none had come back. There were few who still had faith, many thought it was simply myth, a rumour, or something to dismiss as a campfire story. Moon visitors hadn't been seen for centuries on Earth, but one day, a visitor fell from the sky...",
+	"alternate_initial_dialog": "",
+	"alternate_initial_dialog_conditions":
+	{
+		"prime":
+		[
+                
+		]		
+	},
+    
+    "alternative_player_activation_points":
+    [
+           
+    ],
+    "alternative_player_deactivation_points":
+    [
+               
+    ],
+    "follower_enabled_statements":
+    {
+        "prime":
+        [
+            "FALSE"
+        ]
+    },
+    "assets_used":
+    [
+		14,
+		9,
+		12,
+		5,
+        11,
+        8,
+        3
+    ],
+    "forbidden_assets":
+    [
+
+		14,
+		9,
+		12,
+        11,
+        3
+    ],
+    "dialogs":
+    [
+        {
+            "x": 9,
+            "y": 7,
+            "required_dir": "up",
+            "txt": "Man: \n Hello Ren, you fell from the sky and landed in the lake. We pulled you out of the water. Did you sleep well? \n \n You: \n I can't remember what happened. Ren? \n \n Man: \n You awoke in the night and couldn't remember your name, so we decided to call you Ren. The village leader wants to speak with you immediately, your arrival is something of significance. He is in the large building outside. Make haste!",
+            "on_finished_callback_statements":
+            {
+                "prime":
+                [
+                    
+                ]
+            },
+            "eligibility_failure_msg": "",
+            "eligibility_statements":
+            {
+                "prime":
+                [
+                    "TRUE"
+                ]
+            },
+            "on_eligibility_failed_statements":
+            {
+                "prime":
+                [
+
+                ],
+                "ubuntu":
+                [
+
+                ]
+            }
+        }
+    ],
+    "warps":
+    [
+        {
+            "scene_number": 2,
+            "x": 9,
+            "y": 4,
+            "after_player_x": 10,
+            "after_player_y": 4,
+            "after_screen_x": 1,
+            "after_screen_y": 2,
+            "after_player_dir": "down",
+            "allowed_conditions":
+            {
+                "prime":
+                [
+                    "TRUE"
+                ],
+                "ubuntu":
+                [
+
+                ]
+            },
+            "on_condition_failed_msg": "",
+            "on_finished_statements":
+            {
+                "prime":
+                [
+                ],
+                "ubuntu":
+                [
+
+                ]             
+            },
+            "on_failed_statements":
+            {
+                "prime":
+                [
+                      
+                ],
+                "ubuntu":
+                [
+                    
+                ]
+            }
+        }
+    ],
+    "dark_mode": false
+}   

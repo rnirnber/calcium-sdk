@@ -1,0 +1,28 @@
+{
+    "compilation_targets":
+    [
+        "prime"
+    ],
+    "new_game_player_x": 12,
+    "new_game_player_y": 11,
+    "new_game_screen_x": 1,
+    "new_game_screen_y": 2,
+    "new_game_player_dir": 3,
+    "global_vars":
+    [
+        {
+            "key": "HELLO_VAR_1",
+            "value": "Hello",
+            "data_type": "string"
+        }
+    ],
+    "alpha_step_one": [255, 255, 255],
+    "alpha_step_two": [255, 255, 255],
+    "alpha_step_three": [255, 255, 255],    
+    "alpha_step_four": [255, 255, 255],
+    "alpha_step_five": [255, 255, 255],
+    "true_alpha": [255, 255, 255],
+    "dark_mode_color": [30, 30, 30],
+    "characters_used": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", " ", "!", "@", "#", "$", "%", "^", "&", "*", "(", ")", "-", "_", "=", "+", "<", ">", ",", ".", "?", "/", "\\", "[", "]", "{", "}", "|", "\"", ":", ";", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "'"],
+    "pixel_matching_forgiveness_threshold": 3
+}
