@@ -119,7 +119,7 @@ namespace CalciumSDK.Warps
 
                 deserialized.warps.ForEach((warp) =>
                 {
-                    if (warp.allowed_conditions["prime"].Count == 0)
+                    if (warp.on_condition_failed_msg == null || warp.on_condition_failed_msg.Trim().Length == 0)
                     {
                         return;
                     }

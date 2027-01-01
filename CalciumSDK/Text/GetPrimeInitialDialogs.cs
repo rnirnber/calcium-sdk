@@ -66,54 +66,57 @@ namespace CalciumSDK.Text
                     mini_sb.Remove(mini_sb.Length - 1, 1);
                     mini_sb.AppendLine("];");
                     mini_sb.AppendLine("  END;");
-                    var conditions = "  IF (scene_num == " + i.ToString() + ")  AND (TRUE)";
-                    var tally = this_scene.alternate_initial_dialog_conditions["prime"].Count();
-                    var this_idx = 0;
-                    this_scene.alternate_initial_dialog_conditions["prime"].ForEach((statement) =>
+                    if(this_scene.alternate_initial_dialog != null && this_scene.alternate_initial_dialog.Trim().Length > 0)
                     {
-                        conditions += " AND  (" + statement + ") ";                        
-                        
-                        this_idx++;
-                    });
-                    conditions += "AND (TRUE) THEN\n";
-                    conditions += "\n    ret := [";
-
-                    var trimmed2 = this_scene.alternate_initial_dialog.Trim().Replace("\r", "");
-                    while(trimmed2.IndexOf("\n\n") > -1)
-                    {
-                        trimmed2 = trimmed2.Replace("\n\n", "\n");
-                    }
-                    var lines2 = trimmed2.Split("\n").ToList();
-
-                    lines2.ForEach((line) =>
-                    {
-
+                        var conditions = "  IF (scene_num == " + i.ToString() + ")  AND (TRUE)";
+                        var tally = this_scene.alternate_initial_dialog_conditions["prime"].Count();
                         var this_idx = 0;
-                        var chars = line.ToCharArray().ToList();
-                        var tally = chars.Count();
-                        chars.ForEach((c) =>
+                        this_scene.alternate_initial_dialog_conditions["prime"].ForEach((statement) =>
                         {
-                            conditions += (((int)c).ToString());
-                            if (this_idx != tally - 1)
-                            {
-                                conditions += ",";
-                            }
+                            conditions += " AND  (" + statement + ") ";
 
                             this_idx++;
                         });
-                        if (line.GetHashCode() != lines.Last().GetHashCode())
+                        conditions += "AND (TRUE) THEN\n";
+                        conditions += "\n    ret := [";
+
+                        var trimmed2 = this_scene.alternate_initial_dialog.Trim().Replace("\r", "");
+                        while (trimmed2.IndexOf("\n\n") > -1)
                         {
-                            conditions += "-1,";
+                            trimmed2 = trimmed2.Replace("\n\n", "\n");
                         }
-                    });
-                    var new_conditions = "";
-                    for(int i2 = 0; i2 < conditions.Length - 3; i2++)
-                    {
-                        new_conditions += conditions[i2];
+                        var lines2 = trimmed2.Split("\n").ToList();
+
+                        lines2.ForEach((line) =>
+                        {
+
+                            var this_idx = 0;
+                            var chars = line.ToCharArray().ToList();
+                            var tally = chars.Count();
+                            chars.ForEach((c) =>
+                            {
+                                conditions += (((int)c).ToString());
+                                if (this_idx != tally - 1)
+                                {
+                                    conditions += ",";
+                                }
+
+                                this_idx++;
+                            });
+                            if (line.GetHashCode() != lines.Last().GetHashCode())
+                            {
+                                conditions += "-1,";
+                            }
+                        });
+                        var new_conditions = "";
+                        for (int i2 = 0; i2 < conditions.Length - 3; i2++)
+                        {
+                            new_conditions += conditions[i2];
+                        }
+                        new_conditions += "];";
+                        mini_sb.AppendLine(new_conditions);
+                        mini_sb.AppendLine("  END;");
                     }
-                    new_conditions += "];";
-                    mini_sb.AppendLine(new_conditions);
-                    mini_sb.AppendLine("  END;");
                     mini_sb.AppendLine("  RETURN ret;");
                     sb.AppendLine(mini_sb.ToString());
                 }

@@ -244,6 +244,11 @@ namespace CalciumSDK.Compilers
                     stream.CopyTo(ms);
                     byte[] resourceBytes = ms.ToArray();
                     var code = Encoding.UTF8.GetString(resourceBytes);
+                    code = code.Replace("ZZZ_CURRENT_PLAYER_X := 17;", "ZZZ_CURRENT_PLAYER_X := " + Program.RootConfig.new_game_player_x.ToString() + ";");
+                    code = code.Replace("ZZZ_CURRENT_PLAYER_Y := 6;", "ZZZ_CURRENT_PLAYER_Y := " + Program.RootConfig.new_game_player_y.ToString() + ";");
+                    code = code.Replace("ZZZ_CURRENT_SCREEN_X := 1;", "ZZZ_CURRENT_SCREEN_X := " + Program.RootConfig.new_game_screen_x.ToString() + ";");
+                    code = code.Replace("ZZZ_CURRENT_SCREEN_Y := 1;", "ZZZ_CURRENT_SCREEN_Y := " + Program.RootConfig.new_game_screen_y.ToString() + ";");
+                    code = code.Replace("ZZZ_CURRENT_PLAYER_DIR := 1;", "ZZZ_CURRENT_PLAYER_DIR := " + Program.RootConfig.new_game_player_dir.ToString() + ";");
                     bulk_sb.AppendLine(code);
 
                 }
