@@ -177,6 +177,37 @@
             }
         },
         {
+            "scene_number": 3,
+            "x": 15,
+            "y": 3,
+            "after_player_x": 6,
+            "after_player_y": 12,
+            "after_screen_x": 2,
+            "after_screen_y": 2,
+            "after_player_dir": "up",
+            "allowed_conditions":
+            {
+                "prime":
+                [
+                    "TRUE"
+                ]
+            },
+            "on_condition_failed_msg": "",
+            "on_finished_statements":
+            {
+                "prime":
+                [
+                ]             
+            },
+            "on_failed_statements":
+            {
+                "prime":
+                [
+                      
+                ]
+            }
+        },
+        {
             "scene_number": 1,
             "x": 10,
             "y": 3,
@@ -190,10 +221,6 @@
                 "prime":
                 [
                     "TRUE"
-                ],
-                "ubuntu":
-                [
-
                 ]
             },
             "on_condition_failed_msg": "",

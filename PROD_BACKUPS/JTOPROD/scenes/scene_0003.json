@@ -1,0 +1,212 @@
+{
+    "name": "Small Room #1",
+    "on_exit_statements":
+    {
+        "prime":
+        [
+
+        ],
+        "ubuntu":
+        [
+
+        ]
+    },
+    "inn_item_keys":
+    [
+
+    ],
+    "monster_numbers":
+    [
+        
+    ],
+    "monsters_exp_min":
+    [
+        
+    ],
+    "monsters_exp_max":
+    [
+        
+    ],
+    "monsters_gold_min":
+    [
+        
+    ],
+    "monsters_gold_max":
+    [
+        
+    ],
+    "monsters_defense_min":
+    [
+        
+    ],
+    "monsters_defense_max":
+    [
+        
+    ],
+    "monsters_attack_min":
+    [
+        
+    ],
+    "monsters_attack_max":
+    [
+        
+    ],
+    "monsters_hp_min":
+    [
+        
+    ],
+    "monsters_hp_max":
+    [
+        
+    ],
+    "monsters_appearance_frequency": 0,
+
+    "on_entrance_statements":
+    {
+        "prime":
+        [
+            
+        ],
+        "ubuntu":
+        [
+
+        ]
+    },
+    "initial_dialog": "Nobody is home",
+	"alternate_initial_dialog": "",
+	"alternate_initial_dialog_conditions":
+	{
+		"prime":
+		[
+                
+		]		
+	},
+    
+    "alternative_player_activation_points":
+    [
+           
+    ],
+    "alternative_player_deactivation_points":
+    [
+               
+    ],
+    "follower_enabled_statements":
+    {
+        "prime":
+        [
+            "FALSE"
+        ]
+    },
+    "assets_used":
+    [
+        5,
+        9,
+        10,
+        11,
+        12,
+		3,
+        26
+    ],
+    "forbidden_assets":
+    [
+        3,
+        9,
+        10,
+        11,
+        12
+    ],
+    "dialogs":
+    [
+        
+    ],
+    "warps":
+    [
+        {
+            "scene_number": 2,
+            "x": 6,
+            "y": 13,
+            "after_player_x": 15,
+            "after_player_y": 4,
+            "after_screen_x": 1,
+            "after_screen_y": 2,
+            "after_player_dir": "down",
+            "allowed_conditions":
+            {
+                "prime":
+                [
+                    "TRUE"
+                ],
+                "ubuntu":
+                [
+
+                ]
+            },
+            "on_condition_failed_msg": "",
+            "on_finished_statements":
+            {
+                "prime":
+                [
+                ],
+                "ubuntu":
+                [
+
+                ]             
+            },
+            "on_failed_statements":
+            {
+                "prime":
+                [
+                      
+                ],
+                "ubuntu":
+                [
+                    
+                ]
+            }
+        },
+        {
+            "scene_number": 2,
+            "x": 7,
+            "y": 13,
+            "after_player_x": 15,
+            "after_player_y": 4,
+            "after_screen_x": 1,
+            "after_screen_y": 2,
+            "after_player_dir": "down",
+            "allowed_conditions":
+            {
+                "prime":
+                [
+                    "TRUE"
+                ],
+                "ubuntu":
+                [
+
+                ]
+            },
+            "on_condition_failed_msg": "",
+            "on_finished_statements":
+            {
+                "prime":
+                [
+                ],
+                "ubuntu":
+                [
+
+                ]             
+            },
+            "on_failed_statements":
+            {
+                "prime":
+                [
+                      
+                ],
+                "ubuntu":
+                [
+                    
+                ]
+            }
+        }
+    ],
+    "dark_mode": false
+}   
