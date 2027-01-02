@@ -117,11 +117,11 @@ namespace CalciumSDK.Text
                         mini_sb.AppendLine(new_conditions);
                         mini_sb.AppendLine("  END;");
                     }
-                    mini_sb.AppendLine("  RETURN ret;");
                     sb.AppendLine(mini_sb.ToString());
                 }
 
             }
+            sb.AppendLine("  RETURN ret;");
             sb.AppendLine("END;");
 
             sb.AppendLine("");
