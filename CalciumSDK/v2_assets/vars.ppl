@@ -12,6 +12,7 @@ EXPORT ZZZ_CURRENT_PLAYER_X := 17;
      EXPORT ZZZ_CURRENT_DIALOG_ARR := {};
      EXPORT ZZZ_CURRENT_DIALOG_IDX := 1;
      EXPORT ZZZ_ALT_PLAYER_ENABLED := FALSE;
+     EXPORT ZZZ_BLOCK_KEYPRESSES := FALSE;
 
      //* App Modes
           //* 1) Main Menu
@@ -22,8 +23,9 @@ EXPORT ZZZ_CURRENT_PLAYER_X := 17;
           //* 6) Show warp failure message
           //* 7) showing scene dialog dialog
           //* 8) showing scene failure dialog
+          //* 88) for showing initial dialog after warps
      EXPORT ZZZ_CURRENT_MODE := 1;
-     EXPORT ZZZ_RENDER_MAIN_MENU_REQUIRED := true;
+     EXPORT ZZZ_RENDER_MAIN_MENU_REQUIRED := true;     
 
 EXPORT ZZZ_INIT_VARS()
 BEGIN
@@ -46,4 +48,5 @@ BEGIN
      ZZZ_RENDER_MAIN_MENU_REQUIRED := true;
 
      ZZZ_ALT_PLAYER_ENABLED := FALSE;
+     ZZZ_BLOCK_KEYPRESSES := FALSE;
 END;

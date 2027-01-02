@@ -170,7 +170,7 @@ namespace CalciumSDK
                 Console.ForegroundColor = ConsoleColor.White;
                 Console.WriteLine();
                 Console.WriteLine();
-
+    
                 Console.WriteLine("Please type A-Z, then press enter to select an action:");
                 Console.WriteLine("");
                 Console.WriteLine("A) Hydrate Assets");
